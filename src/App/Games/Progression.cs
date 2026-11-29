@@ -17,15 +17,13 @@ public class Progression
         return range;
     }
 
-    public static void Question()
+    public static void Play()
     {
-        int countAnswer = 3;
         var i = 1;
-
         var userName = Cli.Greeting();
         Console.WriteLine("What number is missing in the progression?");
 
-        while (i <= countAnswer)
+        while (i <= Engine.RoundCount)
         {
             var range = CreateRange();
             var randomIndex = RandomGenerator.Generator(1, range.Length + 1) - 1;
@@ -47,7 +45,7 @@ public class Progression
                 Engine.AnswerWrong(userAnswer, correctAnswer, userName);
                 break;
             }
-            if (i == countAnswer + 1)
+            if (i == Engine.RoundCount + 1)
             {
                 Engine.Congratulations(userName);
                 break;

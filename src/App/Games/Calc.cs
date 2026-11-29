@@ -2,17 +2,16 @@ namespace App.Games;
 
 public class Calc
 {
-    public static void Question()
+    public static void Play()
     {
         string userName = Cli.Greeting();
         Console.WriteLine("What is the result of the expression?");
 
-        int countAnswer = 3;
         var i = 1;
         var min = 1;
         var max = 101;
 
-        while (i <= countAnswer)
+        while (i <= Engine.RoundCount)
         {
             int a = RandomGenerator.Generator(min, max);
             int b = RandomGenerator.Generator(min, max);
@@ -47,7 +46,7 @@ public class Calc
                 Engine.AnswerWrong(userAnswer, result.ToString(), userName);
                 break;
             }
-            if (i == countAnswer + 1)
+            if (i == Engine.RoundCount + 1)
             {
                 Engine.Congratulations(userName);
                 break;

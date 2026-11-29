@@ -2,15 +2,14 @@ namespace App.Games;
 
 public class Even
 {
-    public static void Question()
+    public static void Play()
     {
         var userName = Cli.Greeting();
-        int countAnswer = 3;
 
         Console.WriteLine("Answer 'yes' if the number is even, otherwise answer 'no'.");
 
         var i = 1;
-        while (i <= countAnswer)
+        while (i <= Engine.RoundCount)
         {
             var random = RandomGenerator.Generator(1, 101);
             Console.WriteLine("Question: " + random);
@@ -29,7 +28,7 @@ public class Even
                 Engine.AnswerWrong(userAnswer, correctAnswer, userName);
                 break;
             }
-            if (i == countAnswer + 1)
+            if (i == Engine.RoundCount + 1)
             {
                 Engine.Congratulations(userName);
                 break;

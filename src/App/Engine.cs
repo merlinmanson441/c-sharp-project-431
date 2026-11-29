@@ -2,16 +2,19 @@ namespace App;
 
 public class Engine
 {
+    // Number of rounds in the game
+    public const int RoundCount = 3;
+    // Check if the user's answer is correct
     public static void AnswerCorrect()
     {
         Console.WriteLine("Correct!");
     }
-
+    // Congratulate the user for winning the game
     public static void Congratulations(string name)
     {
         Console.WriteLine($"Congratulations, {name}!");
     }
-
+    // Inform the user that their answer is wrong and provide the correct answer
     public static void AnswerWrong(string? userAnswer, string correctAnswer, string name)
     {
         Console.WriteLine(
@@ -19,12 +22,12 @@ public class Engine
         );
         Console.WriteLine($"Let's try again, {name}!");
     }
-
+    // Check if the user's answer is correct
     public static bool CheckAnswer(string? userAnswer, string correctAnswer)
     {
         return userAnswer == correctAnswer;
     }
-
+    // Check if a number is even
     public static bool IsEven(int number)
     {
         return number % 2 == 0;

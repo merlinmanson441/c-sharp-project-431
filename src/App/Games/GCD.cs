@@ -15,17 +15,16 @@ public class GCD
         return a;
     }
 
-    public static void Question()
+    public static void Play()
     {
         var min = 1;
         var max = 101;
-        int countAnswer = 3;
         var i = 1;
         var userName = Cli.Greeting();
 
         Console.WriteLine("Find the greatest common divisor of given numbers.");
 
-        while (i <= countAnswer)
+        while (i <= Engine.RoundCount)
         {
             var firstNumber = RandomGenerator.Generator(min, max);
             var secondNumber = RandomGenerator.Generator(min, max);
@@ -44,7 +43,7 @@ public class GCD
                 Engine.AnswerWrong(userAnswer, correctAnswer, userName);
                 break;
             }
-            if (i == countAnswer + 1)
+            if (i == Engine.RoundCount + 1)
             {
                 Engine.Congratulations(userName);
                 break;

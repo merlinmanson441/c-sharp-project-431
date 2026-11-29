@@ -22,23 +22,23 @@ switch (choice)
         break;
 
     case "2":
-        Even.Question();
+        Even.Play();
         break;
 
     case "3":
-        Calc.Question();
+        Calc.Play();
         break;
 
     case "4":
-        GCD.Question();
+        GCD.Play();
         break;
 
     case "5":
-        Progression.Question();
+        Progression.Play();
         break;
 
     case "6":
-        Prime.Question();
+        Prime.Play();
         break;
 
     case "0":
