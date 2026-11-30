@@ -15,39 +15,35 @@ public class GCD
         return a;
     }
 
-    public static void Play()
+    public static (string question, int result) GenerateQuestion()
     {
         var min = 1;
         var max = 101;
-        var i = 1;
-        var userName = Cli.Greeting();
+        int a = RandomGenerator.Generator(min, max);
+        int b = RandomGenerator.Generator(min, max);
 
+        var question = $"{a} {b}";
+        var correctAnswer = NOD(a, b);
+        return (question, correctAnswer);
+    }
+
+    // Play the game
+    public static void Play()
+    {
+        var userName = Cli.Greeting();
         Console.WriteLine("Find the greatest common divisor of given numbers.");
 
+        var i = 1;
         while (i <= Engine.RoundCount)
         {
-            var firstNumber = RandomGenerator.Generator(min, max);
-            var secondNumber = RandomGenerator.Generator(min, max);
-            Console.WriteLine($"Question: {firstNumber} {secondNumber}");
-            Console.Write("Your answer: ");
-            var userAnswer = Console.ReadLine();
-            var correctAnswer = NOD(firstNumber, secondNumber).ToString();
+            var (question, result) = GenerateQuestion();
 
-            if (Engine.CheckAnswer(userAnswer, correctAnswer))
+            if (!Engine.PlayGame(question, result.ToString(), userName))
             {
-                i++;
-                Engine.AnswerCorrect();
+                return;
             }
-            else
-            {
-                Engine.AnswerWrong(userAnswer, correctAnswer, userName);
-                break;
-            }
-            if (i == Engine.RoundCount + 1)
-            {
-                Engine.Congratulations(userName);
-                break;
-            }
+            i++;
         }
+        Engine.Congratulations(userName);
     }
 }

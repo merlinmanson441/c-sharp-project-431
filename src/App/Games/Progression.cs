@@ -17,39 +17,34 @@ public class Progression
         return range;
     }
 
+    // Generate a question for the game
+    public static (string question, string result) GenerateQuestion()
+    {
+        var range = CreateRange();
+        var randomIndex = RandomGenerator.Generator(1, range.Length + 1) - 1;
+        var correctAnswer = range[randomIndex];
+        range[randomIndex] = "..";
+        var question = String.Join(" ", range, 0, range.Length);
+        return (question, correctAnswer);
+    }
+
+    // Play the game
     public static void Play()
     {
-        var i = 1;
         var userName = Cli.Greeting();
         Console.WriteLine("What number is missing in the progression?");
 
+        var i = 1;
         while (i <= Engine.RoundCount)
         {
-            var range = CreateRange();
-            var randomIndex = RandomGenerator.Generator(1, range.Length + 1) - 1;
-            var correctAnswer = range[randomIndex];
-            range[randomIndex] = "..";
+            var (question, result) = GenerateQuestion();
 
-            Console.WriteLine($"Question: {String.Join(" ", range, 0, range.Length)}");
-            Console.Write("Your answer: ");
-
-            var userAnswer = Console.ReadLine();
-
-            if (Engine.CheckAnswer(userAnswer, correctAnswer))
+            if (!Engine.PlayGame(question, result.ToString(), userName))
             {
-                i++;
-                Engine.AnswerCorrect();
+                return;
             }
-            else
-            {
-                Engine.AnswerWrong(userAnswer, correctAnswer, userName);
-                break;
-            }
-            if (i == Engine.RoundCount + 1)
-            {
-                Engine.Congratulations(userName);
-                break;
-            }
+            i++;
         }
+        Engine.Congratulations(userName);
     }
 }

@@ -30,37 +30,39 @@ public class Prime
         return true;
     }
 
+    public static string GenerateQuestion()
+    {
+        var random = RandomGenerator.Generator(1, 101);
+        return random.ToString();
+    }
+
+    public static string CorrectAnswer(string question)
+    {
+        if (int.TryParse(question, out int num))
+        {
+            return IsPrime(num) ? "yes" : "no";
+        }
+        return "no";
+    }
+
+    // Play the game
     public static void Play()
     {
         var userName = Cli.Greeting();
-
         Console.WriteLine("Answer 'yes' if given number is prime. Otherwise answer 'no'.");
 
         var i = 1;
         while (i <= Engine.RoundCount)
         {
-            var random = RandomGenerator.Generator(1, 101);
-            Console.WriteLine("Question: " + random);
-            Console.Write("Your answer: ");
-            string? userAnswer = Console.ReadLine();
+            var question = GenerateQuestion();
+            string? correctAnswer = CorrectAnswer(question);
 
-            string correctAnswer = IsPrime(random) ? "yes" : "no";
-
-            if (Engine.CheckAnswer(userAnswer, correctAnswer))
+            if (!Engine.PlayGame(question, correctAnswer, userName))
             {
-                i++;
-                Engine.AnswerCorrect();
+                return;
             }
-            else
-            {
-                Engine.AnswerWrong(userAnswer, correctAnswer, userName);
-                break;
-            }
-            if (i == Engine.RoundCount + 1)
-            {
-                Engine.Congratulations(userName);
-                break;
-            }
+            i++;
         }
+        Engine.Congratulations(userName);
     }
 }
