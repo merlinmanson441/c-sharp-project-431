@@ -28,23 +28,20 @@ public class Progression
         return (question, correctAnswer);
     }
 
-    // Play the game
     public static void Play()
     {
+        string[][] play = new string[Engine.RoundCount][];
+
+        for (int i = 0; i < Engine.RoundCount; i++)
+        {
+            play[i] = new string[2];
+            var (question, result) = GenerateQuestion();
+            play[i][0] = question;
+            play[i][1] = result;
+        }
+
         var userName = Cli.Greeting();
         Console.WriteLine("What number is missing in the progression?");
-
-        var i = 1;
-        while (i <= Engine.RoundCount)
-        {
-            var (question, result) = GenerateQuestion();
-
-            if (!Engine.PlayGame(question, result.ToString(), userName))
-            {
-                return;
-            }
-            i++;
-        }
-        Engine.Congratulations(userName);
+        Engine.RunGame(play, userName);
     }
 }

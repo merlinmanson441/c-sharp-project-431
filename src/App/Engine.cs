@@ -32,21 +32,29 @@ public class Engine
         return userAnswer == correctAnswer;
     }
 
-    // Process the user's answer and provide feedback
-    public static bool PlayGame(string question, string correctAnswer, string userName)
+    // Run the game with the provided questions and answers
+    public static void RunGame(string[][] play, string userName)
     {
-        Console.WriteLine($"Question: {question}");
-        Console.Write("Your answer: ");
-        var userAnswer = Console.ReadLine();
-        if (CheckAnswer(userAnswer, correctAnswer))
+        for (int i = 0; i < RoundCount; i++)
         {
-            AnswerCorrect();
-            return true;
-        }
-        else
-        {
-            AnswerWrong(userAnswer, correctAnswer, userName);
-            return false;
+            var question = play[i][0];
+            var correctAnswer = play[i][1];
+
+            Console.WriteLine($"Question: {question}");
+            Console.Write("Your answer: ");
+            var userAnswer = Console.ReadLine();
+            if (CheckAnswer(userAnswer, correctAnswer))
+            {
+                AnswerCorrect();
+            }
+            else
+            {
+                AnswerWrong(userAnswer, correctAnswer, userName);
+                break;
+            }
+
+            if (i == 2)
+                Congratulations(userName);
         }
     }
 }

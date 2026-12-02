@@ -2,7 +2,7 @@ namespace App.Games;
 
 public class Calc
 {
-    public static (string question, int result) GenerateQuestion()
+    public static (string question, string result) GenerateQuestion()
     {
         var min = 1;
         var max = 101;
@@ -27,25 +27,23 @@ public class Calc
         };
         var question = $"{a} {symbol} {b}";
 
-        return (question, result);
+        return (question, result.ToString());
     }
 
     public static void Play()
     {
+        string[][] play = new string[Engine.RoundCount][];
+
+        for (int i = 0; i < Engine.RoundCount; i++)
+        {
+            play[i] = new string[2];
+            var (question, result) = GenerateQuestion();
+            play[i][0] = question;
+            play[i][1] = result;
+        }
+
         var userName = Cli.Greeting();
         Console.WriteLine("What is the result of the expression?");
-
-        var i = 1;
-        while (i <= Engine.RoundCount)
-        {
-            var (question, result) = GenerateQuestion();
-
-            if (!Engine.PlayGame(question, result.ToString(), userName))
-            {
-                return;
-            }
-            i++;
-        }
-        Engine.Congratulations(userName);
+        Engine.RunGame(play, userName);
     }
 }

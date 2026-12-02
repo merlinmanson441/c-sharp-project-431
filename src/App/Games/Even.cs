@@ -7,39 +7,30 @@ public class Even
         return number % 2 == 0;
     }
 
-    public static string GenerateQuestion()
+    public static (string question, string result) GenerateQuestion()
     {
         var random = RandomGenerator.Generator(1, 101);
-        return random.ToString();
+        var qustion = random.ToString();
+
+        var result = IsEven(random) ? "yes" : "no";
+
+        return (qustion, result);
     }
 
-    public static string CorrectAnswer(string question)
-    {
-        if (int.TryParse(question, out int num))
-        {
-            return IsEven(num) ? "yes" : "no";
-        }
-        return "no";
-    }
-
-    // Play the game
     public static void Play()
     {
+        string[][] play = new string[Engine.RoundCount][];
+
+        for (int i = 0; i < Engine.RoundCount; i++)
+        {
+            play[i] = new string[2];
+            var (question, result) = GenerateQuestion();
+            play[i][0] = question;
+            play[i][1] = result;
+        }
+
         var userName = Cli.Greeting();
         Console.WriteLine("Answer 'yes' if the number is even, otherwise answer 'no'.");
-
-        var i = 1;
-        while (i <= Engine.RoundCount)
-        {
-            var question = GenerateQuestion();
-            string? correctAnswer = CorrectAnswer(question);
-
-            if (!Engine.PlayGame(question, correctAnswer, userName))
-            {
-                return;
-            }
-            i++;
-        }
-        Engine.Congratulations(userName);
+        Engine.RunGame(play, userName);
     }
 }

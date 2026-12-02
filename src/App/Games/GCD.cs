@@ -15,7 +15,7 @@ public class GCD
         return a;
     }
 
-    public static (string question, int result) GenerateQuestion()
+    public static (string question, string result) GenerateQuestion()
     {
         var min = 1;
         var max = 101;
@@ -24,26 +24,23 @@ public class GCD
 
         var question = $"{a} {b}";
         var correctAnswer = NOD(a, b);
-        return (question, correctAnswer);
+        return (question, correctAnswer.ToString());
     }
 
-    // Play the game
     public static void Play()
     {
+        string[][] play = new string[Engine.RoundCount][];
+
+        for (int i = 0; i < Engine.RoundCount; i++)
+        {
+            play[i] = new string[2];
+            var (question, result) = GenerateQuestion();
+            play[i][0] = question;
+            play[i][1] = result;
+        }
+
         var userName = Cli.Greeting();
         Console.WriteLine("Find the greatest common divisor of given numbers.");
-
-        var i = 1;
-        while (i <= Engine.RoundCount)
-        {
-            var (question, result) = GenerateQuestion();
-
-            if (!Engine.PlayGame(question, result.ToString(), userName))
-            {
-                return;
-            }
-            i++;
-        }
-        Engine.Congratulations(userName);
+        Engine.RunGame(play, userName);
     }
 }
