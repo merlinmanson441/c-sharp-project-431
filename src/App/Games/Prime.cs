@@ -2,6 +2,9 @@ namespace App.Games;
 
 public class Prime
 {
+    private static string Description { get; } =
+        "Answer 'yes' if given number is prime. Otherwise answer 'no'.";
+
     public static bool IsPrime(int number)
     {
         if (number <= 1)
@@ -53,7 +56,6 @@ public class Prime
         }
 
         var userName = Cli.Greeting();
-        Console.WriteLine("Answer 'yes' if given number is prime. Otherwise answer 'no'.");
-        Engine.RunGame(play, userName);
+        Engine.RunGame(Description, play, userName);
     }
 }

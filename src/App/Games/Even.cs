@@ -2,6 +2,9 @@ namespace App.Games;
 
 public class Even
 {
+    private static string Description { get; } =
+        "Answer 'yes' if the number is even, otherwise answer 'no'.";
+
     public static bool IsEven(int number)
     {
         return number % 2 == 0;
@@ -30,7 +33,6 @@ public class Even
         }
 
         var userName = Cli.Greeting();
-        Console.WriteLine("Answer 'yes' if the number is even, otherwise answer 'no'.");
-        Engine.RunGame(play, userName);
+        Engine.RunGame(Description, play, userName);
     }
 }

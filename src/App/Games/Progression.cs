@@ -2,6 +2,8 @@ namespace App.Games;
 
 public class Progression
 {
+    private static string Description { get; } = "What number is missing in the progression?";
+
     public static string[] CreateRange()
     {
         var start = RandomGenerator.Generator(1, 101);
@@ -41,7 +43,6 @@ public class Progression
         }
 
         var userName = Cli.Greeting();
-        Console.WriteLine("What number is missing in the progression?");
-        Engine.RunGame(play, userName);
+        Engine.RunGame(Description, play, userName);
     }
 }

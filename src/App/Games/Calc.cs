@@ -2,6 +2,8 @@ namespace App.Games;
 
 public class Calc
 {
+    private static string Description { get; } = "What is the result of the expression?";
+
     public static (string question, string result) GenerateQuestion()
     {
         var min = 1;
@@ -43,7 +45,6 @@ public class Calc
         }
 
         var userName = Cli.Greeting();
-        Console.WriteLine("What is the result of the expression?");
-        Engine.RunGame(play, userName);
+        Engine.RunGame(Description, play, userName);
     }
 }

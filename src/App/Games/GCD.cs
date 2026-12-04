@@ -2,6 +2,9 @@ namespace App.Games;
 
 public class GCD
 {
+    public static string Description { get; } =
+        "Find the greatest common divisor of given numbers.";
+
     public static int NOD(int a, int b)
     {
         a = Math.Abs(a);
@@ -40,7 +43,6 @@ public class GCD
         }
 
         var userName = Cli.Greeting();
-        Console.WriteLine("Find the greatest common divisor of given numbers.");
-        Engine.RunGame(play, userName);
+        Engine.RunGame(Description, play, userName);
     }
 }
